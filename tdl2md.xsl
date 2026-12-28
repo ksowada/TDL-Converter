@@ -208,7 +208,7 @@ June 2103 (added coloured tasks, HTML comments, ability to handle CATEGORY, TAG,
             <!--Task title-->
 			<xsl:text>
 </xsl:text>		
-			<xsl:value-of select="$titlePrefix"/><xsl:text>&#160;</xsl:text><xsl:value-of select="@TITLE"/>
+			<xsl:value-of select="$titlePrefix"/><xsl:text> </xsl:text><xsl:value-of select="@TITLE"/>
 			<xsl:text>&#10;</xsl:text> <!-- \n -->
 
             <!--Additional information to the task title-->
@@ -308,12 +308,8 @@ June 2103 (added coloured tasks, HTML comments, ability to handle CATEGORY, TAG,
 					<xsl:text>]</xsl:text>
 				</xsl:if>
 				<xsl:if test="($showcat=1) and CATEGORY">
-					<xsl:text>    [Cat: </xsl:text>
-					<xsl:value-of select="CATEGORY"/>
-					<xsl:if test="CATEGORY[2]">; <xsl:value-of select="CATEGORY[2]" /></xsl:if>
-					<xsl:if test="CATEGORY[3]">; <xsl:value-of select="CATEGORY[3]" /></xsl:if>
-					<xsl:if test="CATEGORY[4]">; <xsl:value-of select="CATEGORY[4]" /></xsl:if>
-					<xsl:if test="CATEGORY[5]">; <xsl:value-of select="CATEGORY[5]" /></xsl:if>
+					<xsl:text>[Cat: </xsl:text>
+					<xsl:value-of select="CATEGORY" separator="; "/>
 					<xsl:text>]</xsl:text>
 				</xsl:if>
 				<xsl:if test="($showstatus=1) and @STATUS">
@@ -341,6 +337,10 @@ June 2103 (added coloured tasks, HTML comments, ability to handle CATEGORY, TAG,
 				</xsl:if>
 			<!--</xsl:element>-->
 			
+			<!-- End the category line, so that a comment starts a new paragraph -->
+			<xsl:if test="($showcat=1) and CATEGORY">
+				<xsl:text>&#10;</xsl:text>
+			</xsl:if>
 			<xsl:if test="($showcomments=1) and COMMENTS">
 				<xsl:choose>
 					<xsl:when test="($showformattedcomments=1) and HTMLCOMMENTS">
@@ -375,7 +375,39 @@ June 2103 (added coloured tasks, HTML comments, ability to handle CATEGORY, TAG,
 					</xsl:otherwise>
 				</xsl:choose>
 			</xsl:if>
+
+			<!-- File links, each in its own paragraph -->
+			<xsl:variable name="links" select="FILEREFPATH[normalize-space()]"/>
+			<xsl:if test="$links">
+				<!-- End the line of a preceding comment -->
+				<xsl:if test="($showcomments=1) and COMMENTS">
+					<xsl:text>&#10;</xsl:text>
+				</xsl:if>
+				<xsl:for-each select="$links">
+					<xsl:call-template name="file_link">
+						<xsl:with-param name="path" select="normalize-space(.)"/>
+					</xsl:call-template>
+				</xsl:for-each>
+			</xsl:if>
 <!--		</xsl:element>-->
+	</xsl:template>
+
+	<!-- 47 - Markdown link; escapes Windows backslashes and Markdown characters -->
+	<xsl:template name="file_link">
+		<xsl:param name="path"/>
+		<xsl:text>&#10;[</xsl:text>
+		<xsl:value-of select="replace($path, '([\\`*_\[\]&lt;])', '\\$1')"/>
+		<xsl:text>](</xsl:text>
+		<xsl:choose>
+			<!-- Spaces, brackets and backslashes need the <...> form -->
+			<xsl:when test="matches($path, '[\s()\\&lt;&gt;]')">
+				<xsl:value-of select="concat('&lt;', replace($path, '([\\&lt;&gt;])', '\\$1'), '&gt;')"/>
+			</xsl:when>
+			<xsl:otherwise>
+				<xsl:value-of select="$path"/>
+			</xsl:otherwise>
+		</xsl:choose>
+		<xsl:text>)&#10;</xsl:text>
 	</xsl:template>
 	
 	<!-- 50 - It puts spaces in (indents)-->

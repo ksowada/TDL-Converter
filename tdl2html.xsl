@@ -16,9 +16,9 @@
 				<p><xsl:value-of select="COMMENTS"/></p>
 			</xsl:if>
 
-			<xsl:if test="FILEREFPATH">
-				<p><a href="{FILEREFPATH}"><xsl:value-of select="FILEREFPATH"/></a></p>
-			</xsl:if>
+			<xsl:for-each select="FILEREFPATH[normalize-space()]">
+				<p><a href="{.}"><xsl:value-of select="."/></a></p>
+			</xsl:for-each>
 			<xsl:if test="TASK">
 				<ul>
 					<xsl:apply-templates/>

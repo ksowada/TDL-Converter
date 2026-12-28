@@ -4,7 +4,7 @@
 #  2. copy everything needed at runtime into dist/
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+ROOT="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
 cd "$ROOT"
 
 echo "▶ Compiling XSLT → SEF"

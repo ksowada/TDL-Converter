@@ -3,13 +3,17 @@ node_modules/
 dist/
 *.sef.json
 
-# Local transformation outputs
+# Local transformation inputs & outputs
+/input.tdl
 output.html
 output.md
 output.pdf
 
-# Personal local backup script
+# Private local scripts and notes
 rsync.sh
+deploy.sh
+deploy-local.sh
+README.local.md
 
 # IDEs & Editors
 .idea/

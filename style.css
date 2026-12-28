@@ -1,6 +1,7 @@
 /* ==========================================================================
    ToDoList TDL Converter – Stylesheet
-   Full viewport expansion (desktop: 0 outer scroll, panes scroll inside).
+   Desktop: the tool fills the first screen (panes scroll inside), the guide
+   follows below and is reached by scrolling the page.
    Responsive: mobile scrolls vertically as needed.
    ========================================================================== */
 
@@ -62,23 +63,29 @@ html {
 	height: 100% !important;
 	margin: 0 !important;
 	padding: 0 !important;
-	overflow: hidden;
+	overflow-x: hidden;
+	overflow-y: auto;
 }
 
 body,
 #app-body {
-	width: 100vw !important;
-	max-width: 100vw !important;
+	width: 100% !important;
+	max-width: 100% !important;
 	min-width: 0 !important;
-	height: 100vh !important;
-	height: 100dvh !important;
+	height: auto !important;
 	margin: 0 !important;
 	padding: 0 !important;
-	overflow: hidden !important; /* No outer scroll on desktop */
-	display: flex !important;
-	flex-direction: column !important;
+	overflow: visible !important; /* The page (html) scrolls, not the body */
 	font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 	line-height: 1.45;
+}
+
+/* Header + tool: one screen, minus a strip that lets the guide heading show */
+.app-shell {
+	display: flex;
+	flex-direction: column;
+	height: calc(100vh - 3rem);
+	height: calc(100dvh - 3rem);
 }
 
 /* Utilities */
@@ -200,7 +207,7 @@ body,
 	flex-direction: column;
 	padding: 0.45rem 1.25rem 0.65rem 1.25rem;
 	gap: 0.45rem;
-	overflow: hidden; /* No outer scroll on desktop */
+	overflow: hidden; /* The panes scroll, not the tool itself */
 }
 
 /* ---- Intro Section (Compact & SEO-rich) ---------------------------------- */
@@ -427,7 +434,7 @@ body,
 	gap: 0.4rem;
 }
 
-/* The scrollable panes – on desktop, these are the ONLY elements that scroll */
+/* The scrollable panes – on desktop they scroll independently of the page */
 .pane {
 	flex: 1 1 auto;
 	min-height: 0; /* REQUIRED */
@@ -552,6 +559,78 @@ textarea.pane:focus {
 	font-size: 0.83rem;
 }
 
+/* ---- Guide below the tool ------------------------------------------------ */
+.guide {
+	max-width: 62rem;
+	margin: 0 auto;
+	padding: 0.75rem 1.25rem 2.5rem;
+	color: var(--out-fg);
+	font-size: 0.95rem;
+	line-height: 1.6;
+}
+
+.guide h2,
+.guide h3,
+.guide h4 {
+	color: var(--text-title);
+	line-height: 1.3;
+}
+
+.guide h2 {
+	font-size: 1.3rem;
+	margin: 0 0 1rem;
+}
+
+.guide h3 {
+	font-size: 1.05rem;
+	margin: 1.5rem 0 0.35rem;
+}
+
+.guide h4 {
+	font-size: 0.9rem;
+	margin: 0 0 0.35rem;
+}
+
+.guide p,
+.guide ol {
+	max-width: 75ch;
+	margin: 0 0 0.75rem;
+}
+
+.guide ol {
+	padding-left: 1.4rem;
+}
+
+.guide code {
+	background: var(--surface);
+	color: inherit;
+	border-radius: 4px;
+	padding: 1px 4px;
+	font-size: 0.88em;
+}
+
+.guide pre {
+	margin: 0 0 1rem;
+	padding: 0.7rem 0.85rem;
+	overflow-x: auto;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 8px;
+}
+
+.guide pre code {
+	display: block;
+	padding: 0;
+	background: none;
+	white-space: pre;
+}
+
+.guide-results {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+	gap: 0.85rem;
+}
+
 /* ---- Small Screens (Mobile / Tablet <= 900px) ----------------------------- */
 @media (max-width: 900px) {
 	html,
@@ -559,6 +638,18 @@ textarea.pane:focus {
 	#app-body {
 		height: auto !important;
 		overflow-y: auto !important; /* Allow natural vertical scroll on mobile */
+	}
+
+	.app-shell {
+		height: auto;
+	}
+
+	.guide {
+		padding: 1rem 0.75rem 2rem;
+	}
+
+	.guide-results {
+		grid-template-columns: minmax(0, 1fr);
 	}
 
 	.site-header {

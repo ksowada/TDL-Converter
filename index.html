@@ -12,7 +12,7 @@
           content="ToDoList TDL Converter, ToDoList, AbstractSpoon, tdl to html, tdl to markdown, tdl2md, tdl2html, XSLT, SaxonJS">
     <meta name="author" content="Karl Sowada">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://ardoid.eu/tdlconverter/">
+    <link rel="canonical" href="https://ardoid.eu/tdl-converter/">
 
     <!-- Open Graph / social preview -->
     <meta property="og:type" content="website">
@@ -20,8 +20,8 @@
     <meta property="og:title" content="ToDoList TDL Converter – .tdl to HTML &amp; Markdown">
     <meta property="og:description"
           content="Convert AbstractSpoon ToDoList .tdl files to HTML or Markdown in your browser. Hierarchy, comments and links are kept.">
-    <meta property="og:url" content="https://ardoid.eu/tdlconverter/">
-    <meta property="og:image" content="https://ardoid.eu/tdlconverter/logo.webp">
+    <meta property="og:url" content="https://ardoid.eu/tdl-converter/">
+    <meta property="og:image" content="https://ardoid.eu/tdl-converter/logo.webp">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" href="logo.webp" type="image/webp">
@@ -33,7 +33,7 @@
         "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "ToDoList TDL Converter",
-        "url": "https://ardoid.eu/tdlconverter/",
+        "url": "https://ardoid.eu/tdl-converter/",
         "description": "Converts AbstractSpoon ToDoList .tdl files to HTML or Markdown in the browser using XSLT (SaxonJS).",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Any (web browser)",
@@ -73,6 +73,9 @@
 </head>
 <body id="app-body">
 
+<!-- Header + tool fill the first screen; the guide follows below -->
+<div class="app-shell">
+
 <header class="site-header">
     <a class="brand" href="./" aria-label="ToDoList TDL Converter home">
         <img src="logo.webp" alt="ToDoList TDL Converter" class="logo" height="38">
@@ -84,8 +87,8 @@
 
     <nav class="site-nav" aria-label="Main navigation">
         <a href="https://ardoid.eu">ardoid.eu</a>
-        <a href="https://ardoid.eu/legal-notice.html">Legal Notice</a>
-        <a href="https://ardoid.eu/contact.html">Contact</a>
+        <a href="https://ardoid.eu/legal-notice/">Legal Notice</a>
+        <a href="https://ardoid.eu/contact/">Contact</a>
         <button id="theme-toggle" class="icon-btn" type="button"
                 aria-label="Toggle dark/light theme" title="Toggle dark/light theme">🌙</button>
     </nav>
@@ -205,5 +208,107 @@
 
 </main>
 
+</div>
+
+<section class="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">How to convert a .tdl file to Markdown or HTML</h2>
+
+    <h3>What is a .tdl file?</h3>
+    <p>
+        A <code>.tdl</code> file is a task list saved by ToDoList, the free Windows task manager from AbstractSpoon.
+        Inside, it is plain XML: every task is a <code>&lt;TASK&gt;</code> element, and subtasks are nested inside
+        their parent task. Other programs rarely open the format directly, so converting it helps when you want to
+        put a task list in a wiki, a note-taking app, a Git repository or a web page.
+    </p>
+
+    <h3>Convert your task list</h3>
+    <ol>
+        <li>Click <strong>Open .tdl</strong>, drop the file onto the input area, or paste its XML content.</li>
+        <li>Click <strong>HTML</strong> or <strong>Markdown</strong>.</li>
+        <li>Check the result under <strong>Source</strong> or <strong>Preview</strong>. You can edit the source.</li>
+        <li>Click <strong>Copy</strong>, or <strong>Download</strong> to save an <code>.html</code> or <code>.md</code> file.</li>
+    </ol>
+
+    <h3>Example</h3>
+    <p>This small task list has one main task with a comment and two subtasks, one of them with a link:</p>
+    <pre><code>&lt;TODOLIST&gt;
+  &lt;TASK TITLE="Website relaunch"&gt;
+    &lt;COMMENTS&gt;Go live in March&lt;/COMMENTS&gt;
+    &lt;TASK TITLE="Write texts"/&gt;
+    &lt;TASK TITLE="Choose images"&gt;
+      &lt;FILEREFPATH&gt;https://example.com/images&lt;/FILEREFPATH&gt;
+    &lt;/TASK&gt;
+  &lt;/TASK&gt;
+&lt;/TODOLIST&gt;</code></pre>
+    <div class="guide-results">
+        <div>
+            <h4>Markdown result</h4>
+            <pre><code># Website relaunch
+
+Go live in March
+## Write texts
+
+## Choose images
+
+[https://example.com/images](https://example.com/images)</code></pre>
+        </div>
+        <div>
+            <h4>HTML result</h4>
+            <pre><code>&lt;ul&gt;
+  &lt;li&gt;Website relaunch
+    &lt;p&gt;Go live in March&lt;/p&gt;
+    &lt;ul&gt;
+      &lt;li&gt;Write texts&lt;/li&gt;
+      &lt;li&gt;Choose images
+        &lt;p&gt;&lt;a href="https://example.com/images"&gt;https://example.com/images&lt;/a&gt;&lt;/p&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+        </div>
+    </div>
+
+    <h3>Markdown or HTML?</h3>
+    <p>
+        Markdown turns each task into a heading, with one more <code>#</code> per level. HTML produces a nested list.
+        Both keep task titles, order, hierarchy, comments and all file links. Markdown also includes categories.
+        Due dates, priorities and completion status are not exported.
+    </p>
+
+    <h3>Do my files stay private?</h3>
+    <p>
+        Yes. The conversion runs in your browser, and your task list is not uploaded to a server.
+    </p>
+</section>
+<!-- Matomo (page views only, cookieless, live site only) -->
+<script>
+    (function () {
+        // No tracking on localhost, 127.0.0.1, file:// or any other host
+        if (location.hostname !== "ardoid.eu") return;
+
+        function initTracking() {
+            var base = "https://ardoid.eu/matomo/";
+            var _paq = window._paq = window._paq || [];
+            _paq.push(["disableCookies"]);
+            _paq.push(["setTrackerUrl", base + "matomo.php"]);
+            _paq.push(["setSiteId", "1"]);
+            // Do not add enableLinkTracking: the preview contains links from the
+            // user's own file, and clicking one would send its path to Matomo.
+            _paq.push(["trackPageView"]);
+
+            var g = document.createElement("script");
+            g.async = true;
+            g.src = base + "matomo.js";
+            document.head.appendChild(g);
+        }
+
+        if (document.prerendering) {
+            document.addEventListener("prerenderingchange", initTracking, {once: true});
+        } else {
+            initTracking();
+        }
+    })();
+</script>
+<!-- End Matomo -->
 </body>
 </html>

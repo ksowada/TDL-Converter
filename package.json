@@ -2,7 +2,7 @@
   "name": "tdl-converter",
   "version": "1.0.0",
   "description": "Online and CLI converter for AbstractSpoon ToDoList .tdl files to HTML and Markdown (SaxonJS & XSLT)",
-  "homepage": "https://ardoid.eu/tdlconverter/",
+  "homepage": "https://ardoid.eu/tdl-converter/",
   "author": "Karl Sowada <karl@sowada.eu> (https://ardoid.eu)",
   "license": "MIT",
   "keywords": [
@@ -23,7 +23,7 @@
   "scripts": {
     "build:html": "xslt3 -xsl:tdl2html.xsl -export:todo2html.sef.json -nogo",
     "build:md": "xslt3 -xsl:tdl2md.xsl -export:todo2md.sef.json -nogo",
-    "build": "bash scripts/build.sh",
+    "build": "bash build.sh",
     "serve": "http-server . -p 8000 -c-1",
     "serve:dist": "http-server dist -p 8000 -c-1"
   }
